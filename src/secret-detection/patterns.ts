@@ -172,7 +172,10 @@ export const VALUE_PATTERNS: PatternSuggestion[] = [
 		item: "GitLab",
 		field: "token",
 		type: "concealed",
-		pattern: "gl(?:pat|oas|dt|rt|cbt)-[a-zA-Z0-9-_]{20}",
+		// https://docs.gitlab.com/security/tokens/#token-prefixes
+		// Longer routable token formats come first so they win over the 20-character legacy forms.
+		pattern:
+			"(glpat-[a-zA-Z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}|glrt-t\\d_[a-zA-Z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}|gl(?:pat|dt|rt)-[a-zA-Z0-9_-]{20}|gloas-[a-zA-Z0-9_-]{64}|glcbt-[0-9a-zA-Z]{1,5}_[a-zA-Z0-9_-]{20})",
 	},
 	{
 		id: "hubspot-webhook",

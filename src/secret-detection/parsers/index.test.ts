@@ -70,6 +70,26 @@ describe("matchFromRegexp", () => {
 	});
 });
 
+describe("GitLab token detection", () => {
+	// Sample tokens are built at runtime so the repository contains no
+	// token-shaped literals for secret scanners to flag.
+	const body = (length: number) => "a1B2c3D4e5".repeat(30).slice(0, length);
+	const gitlabTokens = [
+		["glpat-", body(20)],
+		["glpat-", `${body(40)}.01abcdefg`],
+		["gldt-", body(20)],
+		["glrt-", body(20)],
+		["glrt-", `t1_${body(30)}.01abcdefg`],
+		["gloas-", body(64)],
+		["glcbt-", `64_${body(20)}`],
+	].map(([prefix, rest]) => prefix + rest);
+
+	it.each(gitlabTokens)("detects the whole token %s", (token) => {
+		expect(matchFromRegexp(token)?.value).toEqual(token);
+		expect(matchFromRegexp(`token: "${token}"`, true)?.value).toEqual(token);
+	});
+});
+
 describe("suggestionFromKey", () => {
 	it("returns nothing if field name can't be implied", () => {
 		const suggestion = suggestionFromKey("banana");
