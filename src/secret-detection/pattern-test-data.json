@@ -56,7 +56,7 @@
 		"typeform-pat",
 		"tfp_fvxPunXT3Et8M9NcWMCrSdFCpMv1LWmhhdF8YFtDVnnD_ECzD3FSmMpPawY"
 	],
-	["supbase-api-key", "sbp_8a8f2667a27a42dc2e010e2512d9266f1c646646"],
+	["supbase-api-key", "sbp_8a8f2667a27a42dc2e010e2512d9266f1EXAMPLE"],
 	[
 		"stripe-pk",
 		"pk_live_yqQeqN4nrMmqmxJcYn7IszP9mxweb11kzW5TS7gG14E1WDvzXx3Fkky5HRZ1XKDoK0CIHeDnMO1KbTy8BeLL9qd6wnA90wGRt7f"
@@ -74,6 +74,18 @@
 		"sk_test_jYwJC7gmL1s9MjveZyxqO2HIUx1Mz0HwbDR1WxPxBWLyziqxK5zlUJvVQHbqtkRGwuMTT8iM6jG66Ko1QT9DGRTBetaHnAJqdl0"
 	],
 	["twilio-api-key", "SKd8cd979a4d58fc4f35976a7f8cd8bcb8"],
+	[
+		"pypi-token",
+		"pypi-AgEIcHlwaS5vcmc7NtPje53mCnVzJwCxNsheM1_VGB0xwmFousN9eZo6wwEPpcg4Gtta0K80XUSwYYEXAMPLE"
+	],
+	[
+		"pypi-token",
+		"pypi-AgEIcHlwaS5vcmcvzT2hTP7sN4oDlqLE7kioDKI8K6JpNTzI77Lv3H299ZcStfHDhChDzjNBY6z_HMhhK7nTl1AKosGHHjpz5zzApSDkzG_cmTXS0H1W1_FxbZOs7vJfEARmFNbLvqF5b7DBTGDIRDCD37c9ewmS6PYZjpUCz8g9EXAMPLE"
+	],
+	[
+		"pypi-token",
+		"pypi-AgENdGVzdC5weXBpLm9yZwXBA2Sm2PDxT9f1KgeX95_bTyTMTtUW8AoEojUC2_fhAUjVXqr-qnAS6GxuTrlyhvEdParHLEeG905icNdnxHnh8kag_l5leYrzcKBjG5qbqpjJBm6DMSlmzcOf_JYP6z54d7sT04syaIziDbjlkZCsUDM20ZdIBEIBWKCRyI1wOikEXAMPLE"
+	],
 	["github-token", "ghp_OZ5hn1d4z53pG2K23dYA4m9WyLeFqwpYixKD"],
 	["github-token", "ghp_OZ5hn1d4z53pG2K23dYA4m9WyLeFqwpYixKD"],
 	["github-token", "gho_OZ5hn1d4z53pG2K23dYA4m9WyLeFqwpYixKD"],

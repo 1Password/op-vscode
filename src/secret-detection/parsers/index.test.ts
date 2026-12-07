@@ -5,6 +5,7 @@ import {
 	validValueIsolation,
 } from ".";
 import { sample } from "../../../test/utils";
+import testData from "../pattern-test-data.json";
 import { getPatternSuggestion } from "../patterns";
 import { BRANDS } from "../suggestion";
 
@@ -168,5 +169,21 @@ describe("validValueIsolation", () => {
 	it("returns true if the match is a substring and is surrounded by quotes", () => {
 		expect(validValueIsolation(singleQuoteInput, spaceInput)).toBe(true);
 		expect(validValueIsolation(doubleQuoteInput, spaceInput)).toBe(true);
+	});
+});
+
+describe("PyPI token detection", () => {
+	const pypiTokens = testData
+		.filter(([id]) => id === "pypi-token")
+		.map(([, value]) => value);
+
+	it.each(pypiTokens)("detects the whole token %s in context", (token) => {
+		for (const line of [
+			`password = ${token}`,
+			`token: "${token}"`,
+			`"${token}",`,
+		]) {
+			expect(matchFromRegexp(line, true)?.value).toEqual(token);
+		}
 	});
 });

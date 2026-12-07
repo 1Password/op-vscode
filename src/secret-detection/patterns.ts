@@ -161,6 +161,14 @@ export const VALUE_PATTERNS: PatternSuggestion[] = [
 		pattern: "SK[0-9a-fA-F]{32}",
 	},
 	{
+		id: "pypi-token",
+		item: "PyPI",
+		field: "token",
+		type: "concealed",
+		// https://docs.pypi.org/api/secrets/
+		pattern: "pypi-[A-Za-z0-9_-]{85,}",
+	},
+	{
 		id: "github-token",
 		item: "GitHub",
 		field: "token",
