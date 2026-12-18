@@ -70,7 +70,8 @@ export async function provideHover(
 		if (error instanceof Error) {
 			const markdownError = new MarkdownString();
 			markdownError.isTrusted = true;
-			markdownError.appendMarkdown(error.message);
+			// Add as plain text: the message can now come from the CLI, and this markdown is trusted.
+			markdownError.appendText(error.message);
 			return new Hover(markdownError, range);
 		}
 	}

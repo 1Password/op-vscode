@@ -125,6 +125,8 @@ export class Items {
 					cache: config.get<boolean>(ConfigKey.ItemsCacheValues),
 				}) as Item,
 			false,
+			// Rethrow so the hover shows the CLI's error (e.g. a 403) instead of "Could not find vault item."
+			true,
 		);
 
 		if (!vaultItem) {

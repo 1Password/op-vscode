@@ -7,11 +7,13 @@ import { formatTitle } from "../utils";
 import { provideHover } from "./hover";
 
 const appendMarkdownSpy = jest.fn<{ value: string }, string[]>();
+const appendTextSpy = jest.fn<{ value: string }, string[]>();
 const hoverSpy = jest.spyOn(vscode, "Hover");
 const markdownStringSpy = jest
 	.spyOn(vscode, "MarkdownString")
 	.mockImplementation(() => ({
 		appendMarkdown: appendMarkdownSpy,
+		appendText: appendTextSpy,
 	}));
 const reference = "op://vault/item/field";
 const core = {
@@ -85,7 +87,7 @@ describe("provideHover", () => {
 		expect(result).toBeDefined();
 		expect(hoverSpy).toHaveBeenCalledTimes(1);
 		expect(markdownStringSpy).toHaveBeenCalledTimes(1);
-		expect(appendMarkdownSpy.mock.calls[0][0]).toContain(errorMessage);
+		expect(appendTextSpy.mock.calls[0][0]).toContain(errorMessage);
 	});
 
 	it("provides a hover with the reference metadata", async () => {

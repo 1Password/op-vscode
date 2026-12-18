@@ -160,7 +160,21 @@ describe("Items", () => {
 			await expect(
 				items.getReferenceMetadata(vaultName, itemTitle, fieldLabel),
 			).rejects.toEqual(new Error("Could not find vault item."));
-			expect(core.cli.execute).toHaveBeenCalled();
+			expect(core.cli.execute).toHaveBeenCalledWith(
+				expect.any(Function),
+				false,
+				true,
+			);
+		});
+
+		it("passes through the error from the cli", async () => {
+			const cliError = new Error(
+				"(403) Forbidden: You don't have access to this vault.",
+			);
+			core.cli.execute.mockRejectedValue(cliError);
+			await expect(
+				items.getReferenceMetadata(vaultName, itemTitle, fieldLabel),
+			).rejects.toBe(cliError);
 		});
 
 		it("throws if unable to find the specified field in a vault item", async () => {
