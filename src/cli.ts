@@ -15,8 +15,8 @@ export const createErrorHandler =
 			errorMessage += `: ${endWithPunctuation(error.message)}`;
 		}
 
-		// TODO: update to log error code when JS wrapper starts providing it
-		logger.logError(errorPrefix);
+		// Pass the error so the CLI's message is written to the output log, not just the prefix.
+		logger.logError(errorPrefix, error);
 
 		if (!showError) {
 			return;
@@ -39,6 +39,7 @@ export class CLI {
 	public async execute<TReturn>(
 		command: () => TReturn,
 		showError = true,
+		rethrow = false,
 	): Promise<TReturn> {
 		if (!this.valid) {
 			throw new Error("CLI is not valid, please validate it first.");
@@ -49,6 +50,10 @@ export class CLI {
 			output = command();
 		} catch (error) {
 			await createErrorHandler(showError)(error);
+			// Let callers that show the error themselves (e.g. the hover) receive the CLI's message.
+			if (rethrow) {
+				throw error;
+			}
 			return;
 		}
 

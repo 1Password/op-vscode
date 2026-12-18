@@ -32,7 +32,7 @@ describe("createErrorHandler", () => {
 	it("handler logs the error", async () => {
 		const loggerSpy = jest.spyOn(logger, "logError");
 		await handler(error);
-		expect(loggerSpy).toHaveBeenCalledWith(expect.any(String));
+		expect(loggerSpy).toHaveBeenCalledWith(expect.any(String), error);
 	});
 
 	it("handler displays the error if showError is true", async () => {
@@ -78,7 +78,11 @@ describe("CLI", () => {
 		it("handles exceptions", async () => {
 			const loggerSpy = jest.spyOn(logger, "logError");
 			await expect(cli.execute(badCommand)).resolves.toBeUndefined();
-			expect(loggerSpy).toHaveBeenCalledWith(expect.any(String));
+			expect(loggerSpy).toHaveBeenCalledWith(expect.any(String), error);
+		});
+
+		it("rethrows the error when rethrow is true", async () => {
+			await expect(cli.execute(badCommand, false, true)).rejects.toBe(error);
 		});
 	});
 
